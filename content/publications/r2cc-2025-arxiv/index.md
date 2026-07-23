@@ -1,5 +1,5 @@
 ---
-title: 'Reliable and Resilient Collective Communication Library for LLM Training and Serving'
+title: 'R2CC: Reliable and Resilient Collective Communication for Distributed Learning'
 
 authors:
   - Wei Wang
@@ -7,12 +7,12 @@ authors:
   - Sixian Xiong
   - Zaoxing Liu
 
-date: '2025-12-01T00:00:00Z'
+date: '2027-04-01T00:00:00Z'
 publishDate: '2025-12-01T00:00:00Z'
 
-publication_types: ['article']
-publication: '*arXiv preprint arXiv:2512.25059*'
-publication_short: 'arXiv'
+publication_types: ['paper-conference']
+publication: 'In *Proceedings of the 24th USENIX Symposium on Networked Systems Design and Implementation (NSDI ''27)*'
+publication_short: 'NSDI 2027'
 
 abstract: |
   Modern ML training and inference now span tens to tens of thousands of GPUs,

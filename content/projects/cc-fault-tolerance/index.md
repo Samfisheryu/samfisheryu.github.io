@@ -44,9 +44,9 @@ modeling up to 1024 GPUs: R2CC incurs **< 1.1 %** training overhead and
 failure-induced overhead by **up to 92 % for training** and **98 % for
 inference** versus existing fault-tolerant approaches.
 
-📄 [Reliable and Resilient Collective Communication Library for LLM
-Training and Serving]({{< ref "/publications/r2cc-2025-arxiv" >}}) (arXiv
-preprint).
+📄 [R2CC: Reliable and Resilient Collective Communication for Distributed
+Learning]({{< ref "/publications/r2cc-2025-arxiv" >}}) (accepted at
+**USENIX NSDI 2027**).
 
 💻 Code is open-sourced at **[github.com/r2cc-project/R-2CCL](https://github.com/r2cc-project/R-2CCL)** —
 a drop-in NCCL extension; contributions and bug reports welcome.
