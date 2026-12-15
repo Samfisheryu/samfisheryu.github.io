@@ -36,5 +36,5 @@ featured: false
 
 links:
   - type: pdf
-    url: https://nines-conference.org/papers/p001-Zhou.pdf
+    url: https://2026.nines-conference.org/papers/p001-Zhou.pdf
 ---

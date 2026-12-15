@@ -37,10 +37,19 @@ tags:
 
 featured: true
 
+figure:
+  name: R2CC
+  file: featured.png
+  width: 4157
+  height: 2122
+  number: 3
+  caption: Recovery from network failures
+  alt: R2CC detects a network fault, migrates traffic to a healthy link, adapts the collective schedule and restores the original route after recovery.
+
 links:
   - type: preprint
     provider: arxiv
     id: '2512.25059'
-  - type: pdf
-    url: https://arxiv.org/pdf/2512.25059
+  - type: github
+    url: https://github.com/r2cc-project/R-2CCL
 ---

@@ -1,0 +1,4 @@
+{{ range .Params.links }}
+{{ if eq .provider "arxiv" }}<a href="https://arxiv.org/abs/{{ .id }}">arXiv</a>
+{{ else }}<a href="{{ .url }}">{{ if eq .type "pdf" }}PDF{{ else if eq .type "github" }}Code{{ else }}{{ .label | default (title .type) }}{{ end }}</a>{{ end }}
+{{ end }}

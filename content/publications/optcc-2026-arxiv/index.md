@@ -43,6 +43,4 @@ links:
   - type: preprint
     provider: arxiv
     id: '2606.01680'
-  - type: pdf
-    url: https://arxiv.org/pdf/2606.01680
 ---

@@ -1,0 +1,28 @@
+<dialog id="figure-viewer" aria-labelledby="figure-title">
+  <div class="viewer-bar">
+    <strong id="figure-title"></strong>
+    <form method="dialog"><button type="submit" aria-label="Close figure" autofocus>×</button></form>
+  </div>
+  <div class="viewer-scroll"><img alt=""></div>
+</dialog>
+<script>
+  const viewer = document.getElementById('figure-viewer');
+  if (viewer.showModal) {
+    const image = viewer.querySelector('img');
+    const pane = viewer.querySelector('.viewer-scroll');
+    for (const link of document.querySelectorAll('.figure-link')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        viewer.querySelector('strong').textContent = link.nextElementSibling.textContent;
+        image.src = link.href;
+        image.alt = link.dataset.description;
+        viewer.showModal();
+        pane.scrollTo(0, 0);
+      });
+    }
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+</script>

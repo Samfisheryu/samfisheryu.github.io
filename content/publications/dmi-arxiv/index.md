@@ -37,12 +37,21 @@ tags:
 
 featured: true
 
+figure:
+  name: DMI-Lib
+  file: architecture.svg
+  width: 789
+  height: 228
+  number: 3
+  caption: Model observation during inference
+  alt: Hooks capture tensors during inference. Ring buffers move them from the GPU to the CPU for live monitoring or storage.
+
 links:
   - type: preprint
     provider: arxiv
     id: '2605.11093'
-  - type: pdf
-    url: https://arxiv.org/pdf/2605.11093
   - type: poster
     url: /uploads/dmi-poster.pdf
+  - type: github
+    url: https://github.com/ProjectDMX/DMI
 ---

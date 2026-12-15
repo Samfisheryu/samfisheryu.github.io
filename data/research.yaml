@@ -1,0 +1,14 @@
+- slug: bigrabbit
+  venue: arXiv 2026
+  title: 'BigRabbit: Concurrent Local MoE Serving'
+  text: 'How many requests should share a GPU? BigRabbit adjusts batch size as contexts grow, leaving room for expert weights and delivering up to 1.75× the decode throughput of Strata.'
+- slug: dmi-arxiv
+  project: dmi
+  venue: NSDI 2026 poster
+  title: 'DMI: Observability for LLM Inference'
+  text: 'DMI streams internal model states to applications while inference continues. We use those signals to monitor output quality in real time.'
+- slug: r2cc-2025-arxiv
+  project: cc-fault-tolerance
+  venue: NSDI 2027
+  title: 'R2CC: Reliable Collective Communication'
+  text: 'A failed network link can stall thousands of GPUs. R2CC reroutes transfers mid-collective so training can continue without restarting the job.'

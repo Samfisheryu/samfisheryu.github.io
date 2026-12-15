@@ -1,0 +1,13 @@
+{{- $fig := .Params.figure -}}
+{{- $img := .Resources.GetMatch $fig.file -}}
+{{- $preview := $img -}}
+{{- if ne $img.MediaType.SubType "svg" -}}
+  {{- $preview = $img.Resize "1200x png" -}}
+{{- end -}}
+<figure class="research-figure">
+  <a href="{{ $img.RelPermalink }}" class="figure-link" aria-label="Enlarge {{ $fig.name }} figure {{ $fig.number }}" data-description="{{ $fig.alt }}">
+    <img src="{{ $preview.RelPermalink }}" width="{{ $fig.width }}" height="{{ $fig.height }}" loading="lazy" alt="{{ $fig.alt }}">
+    <span class="zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
+  </a>
+  <figcaption>{{ $fig.name }}, Fig. {{ $fig.number }} · {{ $fig.caption }}</figcaption>
+</figure>

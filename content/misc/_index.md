@@ -1,12 +1,12 @@
 ---
-title: Misc
+title: Racing
 date: 2024-01-01
-type: landing
+type: profile
 
 sections:
   - block: markdown
     content:
-      title: Misc
+      title: Racing
       text: |-
         Although I often joke about being a part-time PhD student and a professional racer,
         I genuinely spend a significant amount of time on the track. I've been participating

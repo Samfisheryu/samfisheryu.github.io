@@ -1,0 +1,26 @@
+- date: "2026-12-14"
+  text: "Excited to share [BigRabbit](https://arxiv.org/abs/2612.22935), our new preprint on serving concurrent MoE workloads on consumer GPUs!"
+
+- date: "2026-12-02"
+  text: "Our paper on [MISO](https://arxiv.org/abs/2612.03021) for real-time quality monitoring in LLM serving is now on arXiv."
+
+- date: "2026-08-20"
+  text: "We released [DMI v1.1.0](https://github.com/ProjectDMX/DMI/tree/v1.1.0) with support for vLLM 0.27.1."
+
+- date: "2026-07-23"
+  text: "Thrilled to share that [R2CC](/publications/r2cc-2025-arxiv/) has been accepted to **NSDI ’27**! [Code](https://github.com/r2cc-project/R2CC)"
+
+- date: "2026-06-01"
+  text: "Our [OptCC paper](https://arxiv.org/abs/2606.01680) on AllReduce under network failures is now on arXiv."
+
+- date: "2026-05-27"
+  text: "We published two blog posts on [using DMI with vLLM](https://projectdmx.github.io/blog/2026/vllm-internal-state-research/) and [benchmarking hidden-state extraction](https://projectdmx.github.io/blog/2026/dmi-vllm-hidden-state-extraction-performance/)."
+
+- date: "2026-05-11"
+  text: "Our [DMI paper](https://arxiv.org/abs/2605.11093) on observability for LLM inference is now available on arXiv."
+
+- date: "2026-05-06"
+  text: "We’ve open-sourced [Deep Model Inspector (DMI)](https://github.com/ProjectDMX/DMI)! Feedback and contributions are welcome."
+
+- date: "2026-05-05"
+  text: "We presented our [DMI poster](/uploads/dmi-poster.pdf) at [NSDI ’26](https://www.usenix.org/conference/nsdi26/poster-session) in Renton, WA."

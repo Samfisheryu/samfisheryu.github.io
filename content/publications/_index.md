@@ -1,7 +1,7 @@
 ---
 title: Publications
 date: 2024-01-01
-type: landing
+type: profile
 cms_exclude: true
 
 sections:

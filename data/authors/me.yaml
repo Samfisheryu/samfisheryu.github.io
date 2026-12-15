@@ -5,17 +5,10 @@ name:
   display: Nengneng Yu
   given: Nengneng
   family: Yu
-role: Ph.D. Student in Computer Science
+role: PhD student in Computer Science
 bio: |
-  I am a third-year Ph.D. student in the Department of Computer Science at the
-  University of Maryland, College Park, advised by Prof. [Zaoxing Liu](https://zaoxing.github.io/).
-  Before joining UMD, I received my B.S. in Computer Engineering from Boston University.
-
-  My research primarily centers on two directions:
-  (1) ML systems, from ML-for-systems to systems-for-ML, with a current focus on
-  telemetry and observability for LLM platforms;
-  (2) Data-driven machine learning, where I develop algorithms for learning from
-  complex, real-world data.
+  I am a third-year PhD student in computer science at the University of Maryland, College Park.
+  I build LLM inference systems for efficient MoE serving and real-time model monitoring.
 
 affiliations:
   - name: University of Maryland, College Park
@@ -27,12 +20,15 @@ links:
   - icon: at-symbol
     url: mailto:ynn1999@umd.edu
     label: Email
+  - icon: brands/google-scholar
+    label: Scholar
+    url: https://scholar.google.com/citations?user=qYUqg0IAAAAJ
   - icon: brands/github
+    label: GitHub
     url: https://github.com/Samfisheryu
   - icon: brands/linkedin
+    label: LinkedIn
     url: https://www.linkedin.com/in/nengneng-yu-b69131221/
-  - icon: brands/google-scholar
-    url: https://scholar.google.com/citations?hl=en&view_op=list_works&authuser=2&gmla=AIqSsVs7vAOhqc9hK4rpMLGs8XbpkiyTu_j7-7D07WBKXK9CzdJDjX8gBc0XwwCo3I-liYFqfta13PVeFQDDqw&user=qYUqg0IAAAAJ
 
 interests:
   - Large Language Model 

@@ -1,0 +1,1 @@
+<p class="authors">{{ range $i,$a := .Params.authors }}{{ if $i }}, {{ end }}{{ if eq $a "me" }}<strong>Nengneng Yu</strong>{{ else }}{{ $a }}{{ end }}{{ if and $.Params.author_notes (eq (index $.Params.author_notes $i) "Co-first author") }}*{{ end }}{{ end }}{{ if in .Params.author_notes "Co-first author" }} <small>(* equal contribution)</small>{{ end }}</p>

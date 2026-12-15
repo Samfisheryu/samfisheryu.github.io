@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}Nengneng Yu{{ if .IsHome }} · Computer Science at UMD{{ end }}</title>
+<meta name="description" content="{{ or .Params.abstract .Params.summary "Nengneng Yu, PhD student at the University of Maryland. Research in LLM inference, efficient MoE serving and runtime monitoring." | plainify | truncate 165 }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="/mark.svg">
+<link rel="preload" href="/fonts/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
+{{ $css := resources.Get "profile.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/mark.svg" width="33" height="33" alt="">Nengneng Yu</a>
+<nav aria-label="Main">{{ range site.Menus.main }}
+<a href="{{ .URL | relURL }}" {{ if eq $.RelPermalink (.URL | relURL) }}aria-current="page"{{ end }}>{{ .Name }}</a>
+{{ end }}</nav>
+<a class="cv" href="/uploads/resume.pdf">CV <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+{{ if .IsHome }}
+{{ $portrait := (resources.Get "media/authors/me.jpg").Fill "690x790 Bottom webp q90" }}
+<section class="hero"><div class="wrap intro">
+<div>
+<h1>Nengneng Yu</h1>
+<p class="role">{{ hugo.Data.authors.me.role }}</p>
+<p>I’m a third-year PhD student in the FROOT Lab at the <a href="https://www.cs.umd.edu/">University of Maryland, College Park</a>, advised by <a href="https://zaoxing.github.io/">Prof. Zaoxing Liu</a>. I earned my BS in computer engineering at Boston University.</p>
+<p>My research focuses on <strong>LLM inference</strong>. I study how to serve large mixture-of-experts models on consumer GPUs and how to use model internals to monitor output quality and agent safety in real time.</p>
+<div class="contacts">{{ range hugo.Data.authors.me.links }}<a href="{{ .url }}">{{ partial "contact-icon.html" .icon }}{{ .label }}</a>{{ end }}</div>
+</div>
+<img class="portrait" src="{{ $portrait.RelPermalink }}" width="690" height="790" alt="Nengneng Yu by the waterfront" fetchpriority="high">
+</div></section>
+{{ end }}
+<div class="wrap body">
+{{ if or .IsHome (eq .RelPermalink "/projects/") }}
+<div class="section-title">{{ if .IsHome }}<h2>Selected research</h2>{{ else }}<h1>Research</h1>{{ end }}<a href="/publications/">All publications →</a></div>
+{{ range hugo.Data.research }}
+{{ $paper := site.GetPage (printf "/publications/%s" .slug) }}
+<article class="work">
+<div class="work-heading"><div class="venue">{{ .venue }}</div>
+<h3><a href="{{ $paper.RelPermalink }}">{{ .title }}</a></h3></div>
+{{ partial "research-figure.html" $paper }}
+<div class="work-summary"><p>{{ .text }}</p>
+<div class="links">{{ partial "paper-links.html" $paper }}{{ with .project }}<a href="/projects/{{ . }}/">Project</a>{{ end }}</div></div>
+</article>
+{{ end }}
+{{ if .IsHome }}
+<section class="news" id="updates" aria-labelledby="updates-title">
+  <h2 id="updates-title">Recent updates</h2>
+  <ol tabindex="0" aria-labelledby="updates-title">
+    {{ range sort hugo.Data.updates "date" "desc" }}
+    <li>
+      <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
+      <span>{{ .text | markdownify }}</span>
+    </li>
+    {{ end }}
+  </ol>
+</section>
+{{ end }}
+{{ else if eq .RelPermalink "/publications/" }}
+<div class="section-title"><h1>Publications</h1><a href="https://scholar.google.com/citations?user=qYUqg0IAAAAJ">Google Scholar ↗</a></div>
+{{ range .RegularPages.GroupByDate "2006" }}<section class="year"><h2>{{ .Key }}</h2><div>
+{{ range .Pages }}<article class="paper"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ partial "authors-line.html" . }}
+<div class="links"><strong>{{ if eq .Params.publication_short "arXiv" }}Preprint{{ else }}{{ .Params.publication_short }}{{ end }}</strong>{{ partial "paper-links.html" . }}</div></article>{{ end }}
+</div></section>{{ end }}
+{{ else if .IsSection }}
+<h1>{{ .Title }}</h1><div class="prose">{{ (index .Params.sections 0).content.text | markdownify }}</div>
+{{ else }}
+<div class="prose">
+{{ if eq .Section "publications" }}
+<a href="/publications/">← Publications</a><h1>{{ .Title }}</h1>
+{{ partial "authors-line.html" . }}
+<div class="links"><strong>{{ if eq .Params.publication_short "arXiv" }}Preprint{{ else }}{{ .Params.publication_short }}{{ end }} {{ if not (in .Params.publication_short (.Date.Format "2006")) }}{{ .Date.Format "2006" }}{{ end }}</strong>{{ partial "paper-links.html" . }}</div>
+{{ if .Params.figure }}{{ partial "research-figure.html" . }}{{ end }}
+<h2>Abstract</h2>{{ .Params.abstract | markdownify }}
+{{ else }}<a href="/projects/">← Research</a><h1>{{ .Title }}</h1>
+{{ range where hugo.Data.research "project" .File.ContentBaseName }}
+  {{ partial "research-figure.html" (site.GetPage (printf "/publications/%s" .slug)) }}
+{{ end }}
+{{ end }}
+{{ .Content }}</div>
+{{ end }}
+</div></main>
+<footer class="wrap"><span>© {{ now.Year }} Nengneng Yu</span><a href="mailto:ynn1999@umd.edu">ynn1999@umd.edu</a></footer>
+{{ if or .IsHome .Params.figure (eq .Section "projects") }}{{ partial "figure-viewer.html" . }}{{ end }}
+</body></html>
