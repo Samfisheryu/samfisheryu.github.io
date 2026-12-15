@@ -1,0 +1,125 @@
+.racing{
+  --asphalt:#101e32;
+  --yellow:#ffda54;
+  --rail:#22334b;
+}
+.race-title,.race-title h1,.channel,.race-note,.lap-head,.car-filter:not([hidden]),.lap-log td a{
+  display:flex;align-items:center;
+}
+.race-title,.race-note,.lap-head{justify-content:space-between;gap:16px}
+.race-title h1{gap:19px}
+.race-title h1 i{
+  display:inline-block;width:48px;height:24px;transform:skew(-18deg);
+  background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/16px 16px;
+  mask-image:linear-gradient(90deg,black 20%,transparent);
+}
+.channel{gap:8px;font-size:15px;color:var(--ink);font-weight:650}
+.channel span{color:var(--muted)}
+.race-intro{margin:18px 0 30px;max-width:875px;text-wrap:pretty}
+.theater{background:var(--asphalt);display:grid;grid-template-columns:65% 35%;color:white;border-radius:16px;overflow:hidden}
+#track-player{position:relative;align-self:stretch;aspect-ratio:16/9;width:100%;background:#080f18}
+#track-player iframe,.cover,.cover img,.shot img{position:absolute;inset:0;width:100%;height:100%;border:none;object-fit:cover}
+.cover,.clip{color:white}
+.cover:hover,.clip:hover{text-decoration:none}
+.cover{overflow:hidden}
+.cover:focus-visible,.clip:focus-visible{outline-offset:-3px}
+.cover img.wide,.shot img.wide{transform:scale(1.15)}
+.cover img.standard,.shot img.standard{transform:scale(1.34)}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#050e1ef5,rgba(5,14,30,.54) 22%,transparent 53%)}
+.cover-info{position:absolute;z-index:1;bottom:8%;left:5%;display:flex;align-items:center;gap:17px}
+.cover-info strong,.clip-label strong{display:block;color:white}
+.cover-info strong{font-weight:700;font-size:clamp(25px,2.5vw,33px);letter-spacing:-.035em;line-height:1.16}
+.cover-info strong+span{display:block;font-size:15px;color:#ecf2fb;margin-top:4px}
+.start{display:grid;place-items:center;width:58px;aspect-ratio:1;border-radius:50%;background:var(--yellow);color:#0b1829}
+.start svg{width:26px;height:26px}
+.cover:hover .start{background:white}
+.playlist{position:relative;display:grid;grid-auto-rows:1fr;list-style:none;padding:0;margin:0;min-width:0}
+.playlist li{min-width:0;display:flex}
+.clip{width:100%;display:flex;align-items:center;gap:14px;padding:6px 16px;border-left:3px solid transparent}
+.clip:hover{background:#192b43}
+.clip[aria-current]{background:var(--rail);border-color:var(--yellow)}
+.clip[aria-current] strong{color:var(--yellow)}
+.shot{display:block;position:relative;flex:0 0 30%;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:#070c13}
+.shot span{position:absolute;right:3px;bottom:3px;padding:1px 4px;background:#070d19d9;border-radius:3px;font:600 11px/1.35 DM,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.clip-label{font-size:13px;line-height:1.4;color:#c4d0df;font-weight:450}
+.clip-label strong{font-size:16px;font-weight:620;line-height:1.25;margin-bottom:4px}
+.race-note{font-size:15px;margin-top:14px;color:var(--muted)}
+.race-note a{flex-shrink:0;font-size:14px}
+.lap-log,.garage{margin-top:48px}
+.car-filter{gap:5px;flex-wrap:wrap}
+.car-filter button{font:580 14px DM,Arial,sans-serif;color:var(--muted);background:transparent;border:none;cursor:pointer;padding:7px 13px;border-radius:7px}
+.car-filter button:hover{background:#f5f8fc}
+.car-filter button[aria-pressed=true]{color:#124fba;background:#eaf2fe}
+.lap-log table{width:100%;border-collapse:collapse;margin-top:18px;line-height:1.45;font-size:15px}
+.lap-log th,.lap-log td{padding:13px 14px}
+.lap-log thead th{font-weight:550;color:var(--muted);font-size:14px;background:#f4f7fb}
+.lap-log thead th:first-child{border-radius:8px 0 0 0}
+.lap-log thead th:last-child{border-radius:0 8px 0 0}
+.lap-log tbody th{color:var(--ink);font-weight:620}
+.lap-log th span{font-size:13px;font-weight:450;color:var(--muted);margin-left:6px}
+.lap-log tbody tr:hover{background:#f9fbff}
+.lap-log tr>:last-child{text-align:right;white-space:nowrap}
+.lap-log td:last-child,.lap-log td a{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.lap-log td a{gap:8px;justify-content:flex-end}
+.lap-log td a svg{width:13px}
+.lap-log th small{display:none}
+.garage>div{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:22px}
+.garage article span{font-size:14px;font-weight:600;color:var(--blue)}
+.garage h3{font-size:21px;margin:6px 0 10px}
+.garage dl{margin:16px 0 0;font-size:15px;line-height:1.45}
+.garage dl div{display:grid;grid-template-columns:7em 1fr;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.garage dt{color:var(--muted);font-weight:500}
+.garage dd{margin:0;color:var(--ink);text-wrap:pretty}
+@media(max-width:900px){
+  .garage dl{font-size:14px}
+  .garage dl div{grid-template-columns:6em 1fr}
+}
+@media(min-width:641px) and (max-width:810px){
+  .garage h3{min-height:2.36em}
+}
+@media(max-width:1000px){
+  .theater{grid-template-columns:62% 38%}
+  .clip{padding:5px 10px;gap:9px}
+  .clip-label{font-size:12px}
+  .clip-label strong{font-size:14px}
+  .shot{flex-basis:26%}
+  .cover-info{gap:12px}
+  .start{width:46px}
+}
+@media(max-width:830px){
+  .theater{display:block}
+  #track-player{min-height:200px}
+  .playlist{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#637288 var(--asphalt);scrollbar-width:thin}
+  .playlist li{flex:none;width:252px;scroll-snap-align:start}
+  .clip{padding:12px;border-left:0;border-top:3px solid transparent}
+  .shot{flex-basis:34%}
+  .lap-head,.race-note{align-items:flex-start;flex-direction:column;gap:9px}
+  .lap-log th,.lap-log td{padding:12px 9px}
+}
+@media(max-width:640px){
+  .race-title h1{gap:12px}
+  .race-title h1 i{width:30px;height:18px;background-size:12px 12px}
+  .channel{font-size:13px;gap:5px}
+  .channel svg{width:21px}
+  .race-intro{margin:16px 0 22px}
+  .theater{border-radius:12px}
+  .cover-info strong{font-size:clamp(19px,5.2vw,25px)}
+  .cover-info strong+span{font-size:12px}
+  .start{width:40px}
+  .start svg{width:20px;height:20px}
+  .lap-log,.garage{margin-top:34px}
+  .lap-log th small{display:block;color:var(--muted);font-size:12px;font-weight:450;margin-top:3px}
+  .lap-log tr>:nth-child(2),.lap-log tr>:nth-child(3){display:none}
+  .lap-log table{font-size:14px;margin-top:12px}
+  .lap-log td:last-child,.lap-log td a{font-size:15px}
+  .lap-log th span{margin-left:3px}
+  .lap-log td a{gap:4px}
+  .car-filter{gap:3px}
+  .car-filter button{padding:7px 8px;font-size:13px}
+  .garage>div{grid-template-columns:1fr;gap:22px;margin-top:14px}
+}
+@media(max-width:365px){
+  .race-title h1 i{display:none}
+  .car-filter button{padding:7px 5px;font-size:12px}
+  .lap-log td,.lap-log th{padding-inline:6px}
+}

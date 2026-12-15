@@ -1,0 +1,63 @@
+# The first video is the featured lap. Store the YouTube thumbnail in assets/racing/<id>.jpg.
+videos:
+  - id: KgjM_Igg194
+    title: Corvette vs. Camaro
+    subtitle: NJMP Thunderbolt
+    date: Oct 2026
+    length: "6:23"
+    crop: wide
+    note: "C6 Z06 with a Camaro SS 1LE · MoE advanced group"
+  - id: lY9nr--u3yo
+    title: NJMP Thunderbolt
+    subtitle: "Corvette Z06 · 1:25.96"
+    date: Nov 2026
+    length: "1:42"
+    crop: standard
+    note: "1:25.96 · Bridgestone RE-71RZ · November 2026"
+  - id: irJWNpL8Xgo
+    title: Summit Point Main
+    subtitle: "Camaro SS 1LE · 1:19.5"
+    date: Mar 2025
+    length: "1:36"
+    note: "1:19.5 · Kumho V730 · 305/30R19 square"
+  - id: jnUYR7exmSc
+    title: Watkins Glen
+    subtitle: "Camaro SS 1LE · 2:02.3"
+    date: Oct 2024
+    length: "2:19"
+    note: "Toyo R · Session 1 — 2:03.7 · Session 2 — 2:02.3"
+  - id: HkO0zj4nY4c
+    title: NJMP Lightning
+    subtitle: "Camaro SS 1LE · 1:11.5"
+    date: Oct 2024
+    length: "3:57"
+    lap_start: 150
+    note: "1:11.5 · Toyo RR · Fastest lap at 2:30"
+
+cars:
+  - name: Corvette Z06
+    model: 2009 Chevrolet Corvette Z06
+    years: 2025 – present
+    setup:
+      - {part: Dampers, spec: Penske two-way adjustable}
+      - {part: Sway bars, spec: Johnny O’Connell}
+      - {part: Tires, spec: Bridgestone RE-71RZ}
+      - {part: Tire widths, spec: 295 mm front / 315 mm rear}
+  - name: Camaro SS 1LE
+    model: 2022 Chevrolet Camaro SS 1LE
+    years: 2021 – 2025
+    setup:
+      - {part: Suspension, spec: "Vorshlag camber plates, BMR toe rods"}
+      - {part: Wheels, spec: APEX VS-5RS}
+      - {part: Aero, spec: "ZL1 1LE front bumper, Nine Lives Racing splitter and wing"}
+      - {part: Seats, spec: Sparco QRT-K}
+
+laps:
+  - {track: NJMP Thunderbolt, state: NJ, car: Corvette Z06, tires: Bridgestone RE-71RZ, time: "1:25.96", video: lY9nr--u3yo}
+  - {track: NJMP Thunderbolt, state: NJ, car: Camaro SS 1LE, tires: Toyo R, time: "1:25.1"}
+  - {track: NJMP Lightning, state: NJ, car: Camaro SS 1LE, tires: Toyo RR, time: "1:11.5", video: HkO0zj4nY4c}
+  - {track: Watkins Glen International, state: NY, car: Camaro SS 1LE, tires: Toyo R, time: "2:02.3", video: jnUYR7exmSc}
+  - {track: Summit Point Main, state: WV, car: Camaro SS 1LE, tires: Kumho V730, time: "1:19.5", video: irJWNpL8Xgo}
+  - {track: Thompson Speedway, state: CT, car: Camaro SS 1LE, tires: Nankang AR-1, time: "1:17.6"}
+  - {track: Palmer Motorsports Park, state: MA, car: Camaro SS 1LE, tires: Toyo R, time: "1:47.6"}
+  - {track: Club Motorsports, state: NH, car: Camaro SS 1LE, tires: Toyo R, time: "1:39.1"}

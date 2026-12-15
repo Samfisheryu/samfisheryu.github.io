@@ -1,0 +1,83 @@
+{{ $r := hugo.Data.racing }}
+{{ $cover := index $r.videos 0 }}
+{{ $play := `<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M4 3.4Q4 1.6 5.6 2.5L17 9Q18.6 10 17 11L5.6 17.5Q4 18.4 4 16.6Z"/></svg>` | safeHTML }}
+<div class="racing">
+  <div class="race-title">
+    <h1>{{ .Title }}<i aria-hidden="true"></i></h1>
+    <a class="channel" href="{{ .Params.channel }}">
+      <svg width="25" height="18" viewBox="0 0 25 18" aria-hidden="true"><rect width="25" height="18" rx="5" fill="#f00"/><path d="M10 5v8l7-4z" fill="white"/></svg>
+      @NengnengYu <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="race-intro">{{ .Content }}</div>
+  <section class="cinema" aria-label="Track videos">
+    <div class="theater">
+      <div id="track-player">
+        <a class="cover" href="https://www.youtube.com/watch?v={{ $cover.id }}" data-play="{{ $cover.id }}" aria-label="Play {{ $cover.title }} at {{ $cover.subtitle }}">
+          {{ $image := resources.Get (printf "racing/%s.jpg" $cover.id) }}
+          <img src="{{ $image.RelPermalink }}" alt="" class="{{ $cover.crop }}" fetchpriority="high">
+          <span class="cover-info">
+            <span class="start">{{ $play }}</span>
+            <span><strong>{{ $cover.title }}</strong><span>{{ $cover.subtitle }} · {{ $cover.date }}</span></span>
+          </span>
+        </a>
+      </div>
+      <ol class="playlist" aria-label="Select a video">
+        {{ range $i, $v := $r.videos }}
+          {{ $photo := resources.Get (printf "racing/%s.jpg" $v.id) }}
+          {{ $thumb := $photo.Resize "320x webp q83" }}
+          <li><a class="clip" href="https://www.youtube.com/watch?v={{ $v.id }}" data-play="{{ $v.id }}" data-note="{{ $v.note }}" {{ with $v.lap_start }}data-lap-start="{{ . }}"{{ end }} data-title="{{ $v.title }} · {{ $v.subtitle }} · {{ $v.date }}" {{ if not $i }}aria-current="true"{{ end }}>
+            <span class="shot"><img src="{{ $thumb.RelPermalink }}" alt="" class="{{ $v.crop }}"><span>{{ $v.length }}</span></span>
+            <span class="clip-label"><strong>{{ $v.title }}</strong><span>{{ $v.subtitle }}</span></span>
+          </a></li>
+        {{ end }}
+      </ol>
+    </div>
+    <div class="race-note">
+      <span aria-live="polite">{{ $cover.note }}</span>
+      <a href="https://www.youtube.com/watch?v={{ $cover.id }}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+    </div>
+  </section>
+
+  <section class="lap-log" aria-labelledby="lap-heading">
+    <div class="lap-head">
+      <h2 id="lap-heading">Lap times</h2>
+      <div class="car-filter" role="group" aria-label="Filter laps by car" hidden>
+        <button aria-pressed="true" type="button" data-car="">All cars</button>
+        {{ range $r.cars }}<button type="button" aria-pressed="false" data-car="{{ .name }}">{{ .name }}</button>{{ end }}
+      </div>
+    </div>
+    <table aria-labelledby="lap-heading">
+      <thead><tr><th scope="col">Circuit</th><th scope="col">Car</th><th scope="col">Tires</th><th scope="col">Lap time</th></tr></thead>
+      <tbody>
+        {{ range $lap := $r.laps }}
+        <tr data-car="{{ .car }}">
+          <th scope="row">{{ .track }} <span>{{ .state }}</span><small>{{ .car }} · {{ .tires }}</small></th>
+          <td>{{ .car }}</td><td>{{ .tires }}</td>
+          <td>{{ if .video }}
+          <a href="https://www.youtube.com/watch?v={{ .video }}" data-play="{{ .video }}" aria-label="Play {{ .car }} at {{ .track }}, {{ .time }}">{{ $play }}{{ .time }}</a>
+          {{ else }}{{ .time }}{{ end }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </section>
+  <section class="garage">
+    <h2>Car setups</h2>
+    <div>
+      {{ range $r.cars }}
+      <article>
+        <span>{{ .years }}</span>
+        <h3>{{ .model }}</h3>
+        <dl>
+          {{ range .setup }}
+          <div><dt>{{ .part }}</dt><dd>{{ .spec }}</dd></div>
+          {{ end }}
+        </dl>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+</div>
+{{ $script := resources.Get "racing/player.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}"></script>

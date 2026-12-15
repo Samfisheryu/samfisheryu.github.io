@@ -10,6 +10,10 @@
 <link rel="preload" href="/fonts/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
 {{ $css := resources.Get "profile.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ if eq .Section "misc" }}
+{{ $racing := resources.Get "racing/style.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $racing.RelPermalink }}">
+{{ end }}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +70,8 @@
 {{ range .Pages }}<article class="paper"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ partial "authors-line.html" . }}
 <div class="links"><strong>{{ if eq .Params.publication_short "arXiv" }}Preprint{{ else }}{{ .Params.publication_short }}{{ end }}</strong>{{ partial "paper-links.html" . }}</div></article>{{ end }}
 </div></section>{{ end }}
+{{ else if eq .Section "misc" }}
+{{ partial "racing.html" . }}
 {{ else if .IsSection }}
 <h1>{{ .Title }}</h1><div class="prose">{{ (index .Params.sections 0).content.text | markdownify }}</div>
 {{ else }}
