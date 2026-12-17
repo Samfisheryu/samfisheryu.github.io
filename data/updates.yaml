@@ -1,3 +1,9 @@
+- date: "2026-12-17"
+  text: "Our [OptCC paper](/publications/optcc-2026-arxiv/) on bandwidth-optimal AllReduce has been accepted to **ICLR ’27**! [OpenReview](https://openreview.net/forum?id=QfaLbsM5I7)"
+
+- date: "2026-12-15"
+  text: "We’ve posted [SafeServe](https://arxiv.org/abs/2612.25579) on arXiv. It uses model internals to protect LLM agents from indirect prompt injection."
+
 - date: "2026-12-14"
   text: "Excited to share [BigRabbit](https://arxiv.org/abs/2612.22935), our new preprint on serving concurrent MoE workloads on consumer GPUs!"
 

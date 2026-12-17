@@ -57,3 +57,11 @@ Inference]({{< ref "/publications/dmi-arxiv" >}}) (arXiv preprint, with NSDI'26
 
 💻 Code is open-sourced at **[github.com/ProjectDMX/DMI](https://github.com/ProjectDMX/DMI)** —
 contributions, issues, and benchmark reports very welcome.
+
+### LLM Serving Safety & Observability
+
+Building on DMI, we use model internals to monitor output quality and protect
+LLM agents during inference.
+
+- [MISO]({{< ref "/publications/miso" >}}) lets multiple quality monitors share the same activations as the model generates each token.
+- [SafeServe]({{< ref "/publications/safeserve" >}}) traces proposed tool calls back to suspicious instructions in earlier tool results so the agent can check them before acting.

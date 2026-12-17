@@ -51,7 +51,7 @@ Learning]({{< ref "/publications/r2cc-2025-arxiv" >}}) (accepted at
 💻 Code is open-sourced at **[github.com/r2cc-project/R-2CCL](https://github.com/r2cc-project/R-2CCL)** —
 a drop-in NCCL extension; contributions and bug reports welcome.
 
-### Bandwidth-optimal AllReduce under bandwidth-asymmetric topologies
+### OptCC — Bandwidth-optimal AllReduce under network failures
 
 Once a NIC fails and a server becomes a *straggler*, what is the
 unavoidable AllReduce overhead, and how do we approach it? This thread
@@ -61,4 +61,4 @@ four-stage pipelined AllReduce that closes the gap to within **2 – 6 %**
 of NCCL's fault-free ring under up to 50 % bandwidth loss — whereas
 state-of-the-art still incurs up to 57 % overhead.
 
-📄 [Don't Let a Few Network Failures Slow the Entire AllReduce]({{< ref "/publications/optcc-2026-arxiv" >}}) (arXiv preprint).
+📄 [Bandwidth-Optimal AllReduce Under Network Failures]({{< ref "/publications/optcc-2026-arxiv" >}}) (accepted at **ICLR 2027**).

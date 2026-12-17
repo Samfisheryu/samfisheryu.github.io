@@ -1,5 +1,5 @@
 ---
-title: "Don't Let a Few Network Failures Slow the Entire AllReduce"
+title: 'Bandwidth-Optimal AllReduce Under Network Failures'
 
 authors:
   - Peiqing Chen
@@ -10,12 +10,12 @@ authors:
   - Wei Wang
   - Zaoxing Liu
 
-date: '2026-06-01T00:00:00Z'
+date: '2027-04-26T00:00:00Z'
 publishDate: '2026-06-01T00:00:00Z'
 
-publication_types: ['article']
-publication: '*arXiv preprint arXiv:2606.01680*'
-publication_short: 'arXiv'
+publication_types: ['paper-conference']
+publication: 'Accepted at the *15th International Conference on Learning Representations (ICLR 2027)*'
+publication_short: 'ICLR 2027'
 
 abstract: |
   Network failures are common in large GPU clusters and can force collective
@@ -40,6 +40,9 @@ tags:
 featured: true
 
 links:
+  - type: custom
+    label: OpenReview
+    url: https://openreview.net/forum?id=QfaLbsM5I7
   - type: preprint
     provider: arxiv
     id: '2606.01680'
