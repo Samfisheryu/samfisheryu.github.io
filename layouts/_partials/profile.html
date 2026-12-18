@@ -39,6 +39,45 @@
 </div></section>
 {{ end }}
 <div class="wrap body">
+{{ if .IsHome }}
+<section class="news" id="updates" aria-labelledby="updates-title">
+  <div class="section-title">
+    <h2 id="updates-title">Recent updates</h2>
+    <button type="button" hidden aria-controls="updates-list" aria-expanded="false">Show all {{ len hugo.Data.updates }} ↓</button>
+  </div>
+  <ol id="updates-list" tabindex="0" aria-labelledby="updates-title">
+    {{ range sort hugo.Data.updates "date" "desc" }}
+    <li>
+      <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
+      <span>{{ .text | markdownify }}</span>
+    </li>
+    {{ end }}
+  </ol>
+</section>
+<script>
+  {
+    const list = document.getElementById('updates-list');
+    const toggle = document.querySelector('#updates button');
+    const showAll = toggle.textContent;
+    const items = Array.from(list.children);
+    const measure = () => {
+      const count = window.matchMedia('(max-width: 740px)').matches ? 3 : 5;
+      const height = items.slice(0, count).reduce((h, item) => h + item.getBoundingClientRect().height, 0);
+      list.style.setProperty('--preview-height', Math.ceil(height) + 'px');
+      toggle.hidden = items.length <= count;
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    items.forEach(item => observer.observe(item));
+    toggle.addEventListener('click', () => {
+      const expanded = list.classList.toggle('expanded');
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Show fewer ↑' : showAll;
+      list.scrollTop = 0;
+    });
+  }
+</script>
+{{ end }}
 {{ if or .IsHome (eq .RelPermalink "/projects/") }}
 <div class="section-title">{{ if .IsHome }}<h2>Selected research</h2>{{ else }}<h1>Research</h1>{{ end }}<a href="/publications/">All publications →</a></div>
 {{ range hugo.Data.research }}
@@ -50,19 +89,6 @@
 <div class="work-summary"><p>{{ .text }}</p>
 <div class="links">{{ partial "paper-links.html" $paper }}{{ with .project }}<a href="/projects/{{ . }}/">Project</a>{{ end }}</div></div>
 </article>
-{{ end }}
-{{ if .IsHome }}
-<section class="news" id="updates" aria-labelledby="updates-title">
-  <h2 id="updates-title">Recent updates</h2>
-  <ol tabindex="0" aria-labelledby="updates-title">
-    {{ range sort hugo.Data.updates "date" "desc" }}
-    <li>
-      <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
-      <span>{{ .text | markdownify }}</span>
-    </li>
-    {{ end }}
-  </ol>
-</section>
 {{ end }}
 {{ else if eq .RelPermalink "/publications/" }}
 <div class="section-title"><h1>Publications</h1><a href="https://scholar.google.com/citations?user=qYUqg0IAAAAJ">Google Scholar ↗</a></div>
